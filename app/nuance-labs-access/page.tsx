@@ -1,22 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import { accessFaq } from "@/lib/content";
-import { links, site } from "@/lib/site";
+import { author, links, pageMetadata, site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Nuance Labs Access — Where to Actually Talk to Emma & Nora",
+export const metadata = pageMetadata({
+  title:
+    "Nuance Labs Access — Where to Talk to Emma & Nora | AI Avatar Review",
   description:
-    "Where do you go to talk to Nuance Labs' avatars? The three real entry points confirmed on 15 December 2026, what is still unverified, and what to do if you cannot get in.",
-  alternates: { canonical: "/access" },
-  openGraph: {
-    title: "Nuance Labs Access — Where to Actually Talk to Emma & Nora",
-    description:
-      "The official homepage links only two places. Here are the confirmed entry points, and the things nobody has verified yet.",
-    url: "/access",
-  },
-};
+    "Where do you actually go to talk to Nuance Labs' avatars? The three confirmed entry points, verified 15 December 2026, what is still unverified, and what to do if you cannot get in.",
+  path: "/nuance-labs-access",
+  image: "/nuance-labs-access.png",
+});
 
 const entryPoints = [
   {
@@ -51,9 +46,30 @@ const unverified = [
   "Any usage limit, session length or free quota.",
 ];
 
-export default function AccessPage() {
+export default function NuanceLabsAccessPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: "Nuance Labs access — where to actually talk to Emma and Nora",
+          description:
+            "The confirmed entry points for Nuance Labs' Emma and Nora avatars, and what remains unverified.",
+          image: `${site.url}/nuance-labs-access.png`,
+          datePublished: site.testedISO,
+          dateModified: site.testedISO,
+          inLanguage: "en",
+          author: {
+            "@type": "Person",
+            name: author.name,
+            url: `${site.url}${author.path}`,
+            sameAs: [author.profile],
+          },
+          publisher: { "@type": "Organization", name: site.name, url: site.url },
+          mainEntityOfPage: `${site.url}/nuance-labs-access`,
+        }}
+      />
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -72,7 +88,7 @@ export default function AccessPage() {
             Home
           </Link>
           <span className="mx-2">/</span>
-          <span className="text-ink">Access</span>
+          <span className="text-ink">Nuance Labs access</span>
         </nav>
 
         <h1 className="mt-6 max-w-3xl font-display text-[2.25rem] leading-[1.1] md:text-[3.25rem]">
@@ -82,6 +98,16 @@ export default function AccessPage() {
           There is no obvious &ldquo;Try it&rdquo; button anywhere on Nuance
           Labs&apos; site. This page lists what is confirmed as of{" "}
           {site.verified}, and — just as importantly — what is not.
+        </p>
+        <p className="mt-4 text-sm text-muted">
+          By{" "}
+          <Link
+            href={author.path}
+            className="font-semibold text-ink underline underline-offset-4"
+          >
+            {author.name}
+          </Link>{" "}
+          · Checked {site.verified}
         </p>
       </section>
 

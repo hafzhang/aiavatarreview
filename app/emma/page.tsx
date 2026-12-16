@@ -1,20 +1,14 @@
-import type { Metadata } from "next";
 import PersonaPage from "@/components/PersonaPage";
 import { emma, nora } from "@/lib/content";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Talk to Emma — Nuance Labs Emma Avatar Reviewed",
+export const metadata = pageMetadata({
+  title: "Emma AI — Nuance Labs Avatar, Tested First-hand | AI Avatar Review",
   description:
-    "What is Emma from Nuance Labs actually like? Eight real questions and her verbatim answers, how she opens a conversation, what she refuses to fake, and how she differs from Nora.",
-  alternates: { canonical: "/emma" },
-  openGraph: {
-    title: "Talk to Emma — Nuance Labs Emma Avatar Reviewed",
-    description:
-      "Real quotes from a live session with Emma: her personality, her food obsession, her memory, and the things she will not do.",
-    url: "/emma",
-    images: ["/emma.png"],
-  },
-};
+    "Emma AI is Nuance Labs' first real-time avatar: a generated face and voice you can actually talk over. Eight real questions, her verbatim answers, her memory, and how she differs from Nora.",
+  path: "/emma",
+  image: "/emma.png",
+});
 
 export default function EmmaRoute() {
   return <PersonaPage persona={emma} other={nora} />;

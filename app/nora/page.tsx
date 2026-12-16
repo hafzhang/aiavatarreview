@@ -1,20 +1,14 @@
-import type { Metadata } from "next";
 import PersonaPage from "@/components/PersonaPage";
 import { emma, nora } from "@/lib/content";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Nora AI — Nuance Labs' Second Avatar, Reviewed First-hand",
+export const metadata = pageMetadata({
+  title: "Nora AI — Nuance Labs' Unlisted Second Avatar, Tested | AI Avatar Review",
   description:
-    "Nora is Nuance Labs' second conversational avatar and has no official page anywhere. Eight questions and her verbatim answers, her personality, and how she differs from Emma.",
-  alternates: { canonical: "/nora" },
-  openGraph: {
-    title: "Nora AI — Nuance Labs' Second Avatar, Reviewed First-hand",
-    description:
-      "No official Nora page exists. Here is what she actually said in a live session — about pets, storms, being an AI, and the trouble with being interviewed.",
-    url: "/nora",
-    images: ["/nora.png"],
-  },
-};
+    "Nora AI is Nuance Labs' second conversational avatar and has no official page anywhere. Eight questions, her verbatim answers about pets and storms, and how she differs from Emma.",
+  path: "/nora",
+  image: "/nora.png",
+});
 
 export default function NoraRoute() {
   return <PersonaPage persona={nora} other={emma} />;

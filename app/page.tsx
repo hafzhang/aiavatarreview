@@ -1,17 +1,17 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import { emma, homeFaq, nora } from "@/lib/content";
-import { links, site } from "@/lib/site";
+import { links, pageMetadata, site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Nuance Labs AI — Emma & Nora Real-time Avatars, Reviewed",
+export const metadata = pageMetadata({
+  title: "Nuance Labs AI — Emma & Nora Avatars, Reviewed | AI Avatar Review",
   description:
     "Nuance Labs, a Seattle AI lab, ships two real-time talking avatars: Emma and Nora. Real conversation quotes, what each is like, how they differ, and where to try them.",
-  alternates: { canonical: "/" },
-};
+  path: "/",
+  type: "website",
+});
 
 const personas = [emma, nora];
 
@@ -86,7 +86,7 @@ export default function HomePage() {
             Open the preview app ↗
           </a>
           <Link
-            href="/access"
+            href="/nuance-labs-access"
             className="px-2 py-3 text-sm font-medium text-muted underline underline-offset-4 hover:text-ink"
           >
             What&apos;s confirmed about access
@@ -130,6 +130,38 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* More reading */}
+      <section className="wrap pb-20">
+        <h2 className="font-display text-2xl">Go deeper</h2>
+        <ul className="mt-5 grid gap-x-10 gap-y-3 sm:grid-cols-2">
+          {[
+            { href: "/emma-ai", label: "Emma AI — what it is, in one page" },
+            {
+              href: "/nora-ai",
+              label: "Nora AI — the avatar with no official page",
+            },
+            { href: "/emma-vs-nora", label: "Emma vs Nora — the full comparison" },
+            {
+              href: "/nuance-labs-access",
+              label: "Nuance Labs access — confirmed entry points",
+            },
+            {
+              href: "/who-owns-nuance-labs",
+              label: "Who owns Nuance Labs — founders and investors",
+            },
+          ].map((l) => (
+            <li key={l.href} className="border-t border-line pt-3">
+              <Link
+                href={l.href}
+                className="text-[15px] font-semibold underline underline-offset-4"
+              >
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* About + Microsoft callout */}
       <section className="border-y border-line bg-white/60">
         <div className="wrap grid gap-12 py-16 md:grid-cols-[1.1fr_0.9fr] md:py-20">
@@ -161,11 +193,16 @@ export default function HomePage() {
               Is Nuance Labs part of Microsoft?
             </h3>
             <p className="mt-3 text-[15px] leading-relaxed text-muted">
-              No. Microsoft bought{" "}
+              No. Microsoft agreed to buy{" "}
               <em>Nuance Communications</em> — the dictation and
-              speech-recognition company behind Dragon — in 2022. Nuance Labs,
-              at nuancelabs.ai, is a different and much newer outfit. Same word,
-              unrelated team.
+              speech-recognition company behind Dragon — in April 2021 and
+              completed the deal in March 2022. Nuance Labs, at nuancelabs.ai,
+              is a different and much newer outfit, owned by its founders and
+              two venture firms. Same word, unrelated team.{" "}
+              <Link href="/who-owns-nuance-labs" className="underline underline-offset-4">
+                Who owns Nuance Labs
+              </Link>
+              .
             </p>
           </div>
         </div>

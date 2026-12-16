@@ -1,7 +1,13 @@
+import Link from "next/link";
+
 export default function FaqList({
   items,
 }: {
-  items: { q: string; a: string }[];
+  items: {
+    q: string;
+    a: string;
+    link?: { href: string; label: string };
+  }[];
 }) {
   return (
     <div className="divide-y divide-line border-t border-line">
@@ -19,6 +25,14 @@ export default function FaqList({
           <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted">
             {item.a}
           </p>
+          {item.link ? (
+            <Link
+              href={item.link.href}
+              className="mt-2 inline-block text-sm font-semibold underline underline-offset-4"
+            >
+              {item.link.label} →
+            </Link>
+          ) : null}
         </details>
       ))}
     </div>

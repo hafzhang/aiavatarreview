@@ -32,8 +32,33 @@ export default function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link className="hover:underline" href="/access">
-                  How to access
+                <Link className="hover:underline" href="/emma-vs-nora">
+                  Emma vs Nora
+                </Link>
+              </li>
+              <li>
+                <Link className="hover:underline" href="/emma-ai">
+                  Emma AI
+                </Link>
+              </li>
+              <li>
+                <Link className="hover:underline" href="/nora-ai">
+                  Nora AI
+                </Link>
+              </li>
+              <li>
+                <Link className="hover:underline" href="/who-owns-nuance-labs">
+                  Who owns Nuance Labs
+                </Link>
+              </li>
+              <li>
+                <Link className="hover:underline" href="/nuance-labs-access">
+                  Nuance Labs access
+                </Link>
+              </li>
+              <li>
+                <Link className="hover:underline" href="/author/haf-zhang">
+                  How we test
                 </Link>
               </li>
             </ul>

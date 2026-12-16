@@ -3,7 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import QACard from "@/components/QACard";
 import { comparisons, type Persona } from "@/lib/content";
-import { links, site } from "@/lib/site";
+import { author, links, site } from "@/lib/site";
 
 export default function PersonaPage({
   persona,
@@ -23,10 +23,15 @@ export default function PersonaPage({
           headline: `${persona.name} — Nuance Labs avatar, first-hand review`,
           description: persona.tagline,
           image: `${site.url}${persona.image}`,
-          datePublished: "2026-12-15",
-          dateModified: "2026-12-15",
+          datePublished: site.testedISO,
+          dateModified: site.testedISO,
           inLanguage: "en",
-          author: { "@type": "Organization", name: site.name, url: site.url },
+          author: {
+            "@type": "Person",
+            name: author.name,
+            url: `${site.url}${author.path}`,
+            sameAs: [author.profile],
+          },
           publisher: { "@type": "Organization", name: site.name, url: site.url },
           mainEntityOfPage: `${site.url}${path}`,
           about: {
@@ -49,7 +54,7 @@ export default function PersonaPage({
           </nav>
 
           <h1 className="mt-6 max-w-3xl font-display text-[2.25rem] leading-[1.1] md:text-[3.25rem]">
-            {persona.name} from Nuance Labs — notes from a real conversation
+            {persona.h1}
           </h1>
 
           <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -57,6 +62,17 @@ export default function PersonaPage({
             <span className="tag">Research preview</span>
             <span className="tag">English only</span>
           </div>
+
+          <p className="mt-4 text-sm text-muted">
+            By{" "}
+            <Link
+              href={author.path}
+              className="font-semibold text-ink underline underline-offset-4"
+            >
+              {author.name}
+            </Link>{" "}
+            · Session recorded {site.verified}
+          </p>
 
           <blockquote className="mt-8 max-w-3xl border-l-2 border-ink pl-5 font-display text-xl leading-relaxed md:text-2xl">
             &ldquo;{persona.headlineQuote}&rdquo;
@@ -82,7 +98,8 @@ export default function PersonaPage({
               </div>
               <figcaption className="border-t border-line px-4 py-3 text-xs text-muted">
                 {persona.name} during our session. The frame moves while she
-                talks; it is not a looping clip.
+                talks; it is not a looping clip. Still captured{" "}
+                {site.verified} inside app.nuancelabs.ai.
               </figcaption>
             </figure>
 
@@ -118,7 +135,7 @@ export default function PersonaPage({
                     : "There is no standalone Nora subdomain — she lives inside the preview app."}
                 </p>
                 <Link
-                  href="/access"
+                  href="/nuance-labs-access"
                   className="mt-3 inline-block text-sm font-semibold underline underline-offset-4"
                 >
                   What's confirmed about access →
@@ -169,6 +186,76 @@ export default function PersonaPage({
               </div>
             ))}
           </dl>
+        </section>
+
+        {/* Evidence */}
+        <section className="wrap pb-16">
+          <div className="card p-7">
+            <h2 className="font-display text-2xl">How we tested {persona.name}</h2>
+            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">
+              Every quote on this page came from one live session that we ran
+              ourselves. Nothing here was paraphrased from a press release, and
+              no answer was written for her.
+            </p>
+            <dl className="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+              <div className="border-t border-line pt-4">
+                <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                  Test date
+                </dt>
+                <dd className="mt-1.5 text-[15px] leading-relaxed">
+                  {site.verified}
+                </dd>
+              </div>
+              <div className="border-t border-line pt-4">
+                <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                  Where
+                </dt>
+                <dd className="mt-1.5 text-[15px] leading-relaxed">
+                  app.nuancelabs.ai — the research preview app
+                </dd>
+              </div>
+              <div className="border-t border-line pt-4">
+                <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                  Format
+                </dt>
+                <dd className="mt-1.5 text-[15px] leading-relaxed">
+                  One spoken session with the camera on, transcribed as we went
+                </dd>
+              </div>
+              <div className="border-t border-line pt-4">
+                <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                  Editing
+                </dt>
+                <dd className="mt-1.5 text-[15px] leading-relaxed">
+                  Audio dropouts tidied, wording never changed
+                </dd>
+              </div>
+              <div className="border-t border-line pt-4">
+                <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                  Screenshot
+                </dt>
+                <dd className="mt-1.5 text-[15px] leading-relaxed">
+                  The still above was captured during this session
+                </dd>
+              </div>
+              <div className="border-t border-line pt-4">
+                <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                  Left blank
+                </dt>
+                <dd className="mt-1.5 text-[15px] leading-relaxed">
+                  Price, quota, account requirements, country availability
+                </dd>
+              </div>
+            </dl>
+            <p className="mt-6 text-sm text-muted">
+              <Link
+                href={author.path}
+                className="font-semibold text-ink underline underline-offset-4"
+              >
+                Who ran the session, and how this site tests
+              </Link>
+            </p>
+          </div>
         </section>
 
         {/* Limits */}

@@ -7,6 +7,7 @@ export type QA = {
 export type Persona = {
   slug: "emma" | "nora";
   name: string;
+  h1: string;
   tagline: string;
   interest: string;
   image: string;
@@ -22,6 +23,7 @@ export type Persona = {
 export const emma: Persona = {
   slug: "emma",
   name: "Emma",
+  h1: "Emma AI from Nuance Labs — notes from a real conversation",
   tagline: "Food, people's stories, and opinions she will defend.",
   interest: "Food & people's stories",
   image: "/emma.png",
@@ -123,6 +125,7 @@ export const emma: Persona = {
 export const nora: Persona = {
   slug: "nora",
   name: "Nora",
+  h1: "Nora AI from Nuance Labs — notes from a real conversation",
   tagline: "Animals, weather, and conversations that wouldn't happen otherwise.",
   interest: "Animals, pets & weather",
   image: "/nora.png",
@@ -255,7 +258,19 @@ export const comparisons = [
 export const homeFaq = [
   {
     q: "Is Nuance Labs owned by Microsoft?",
-    a: "No. Nuance Labs (nuancelabs.ai, Seattle) is a separate company from Nuance Communications, the speech-recognition business Microsoft acquired in 2022. Similar name, unrelated team. This is the single most common mix-up we see.",
+    a: "No. Nuance Labs (nuancelabs.ai, Seattle) is a separate company from Nuance Communications, the Dragon dictation business Microsoft agreed to buy in April 2021 and completed in March 2022. Similar name, unrelated team. This is the single most common mix-up we see.",
+  },
+  {
+    q: "Who owns Nuance Labs?",
+    a: "It is a privately held company, so ownership sits with its founders and its venture investors. Nuance Labs was founded by Fangchang Ma (CEO), Edward Zhang and Karren Yang, and is backed by Lightspeed and Accel, which invested $50M in its Series A. Headquarters are in Seattle, Washington.",
+    link: {
+      href: "/who-owns-nuance-labs",
+      label: "The full ownership breakdown",
+    },
+  },
+  {
+    q: "What is Nuance Labs?",
+    a: "A small AI research lab in Seattle building real-time audio-visual avatars — generated faces and voices that hold a spoken conversation with you. Two personas are public: Emma, who is about food and people's stories, and Nora, who is about animals and weather. The product is a research preview with an API platform announced but not publicly documented.",
   },
   {
     q: "Are Emma and Nora real people?",
@@ -264,6 +279,14 @@ export const homeFaq = [
   {
     q: "What can you actually do with them?",
     a: "Have a live spoken conversation with a face that moves while it talks. They remember what you told them between sessions, ask follow-up questions, and will tell you a story, write a haiku or pull a facial expression on request.",
+  },
+  {
+    q: "Is Emma AI free?",
+    a: "Unverified. Neither emma.nuancelabs.ai nor the preview app lists a price, a quota or a plan as of December 15, 2026, and we have not completed a signup. Nothing we could reach charges money either — so free is a reasonable assumption, but not a confirmed one.",
+    link: {
+      href: "/nuance-labs-access",
+      label: "What is confirmed about access",
+    },
   },
   {
     q: "How much does it cost?",
